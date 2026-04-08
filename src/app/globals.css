@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
+/* Luxury real estate design tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --luxury-primary: #4f46e5;
+  --luxury-secondary: #0f172a;
+  --luxury-surface: #f8fafc;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-luxury-primary: #4f46e5;
+  --color-luxury-secondary: #0f172a;
+  --color-luxury-surface: #f8fafc;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    var(--luxury-surface) 35%,
+    #f1f5f9 100%
+  );
+  color: rgb(51 65 85);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Glassmorphism — layered frost, blur, soft glow */
+  .luxury-glass {
+    @apply rounded-2xl border border-white/40 bg-white/70 shadow-xl shadow-slate-900/[0.08] backdrop-blur-xl ring-1 ring-indigo-500/[0.04] transition-shadow duration-300 hover:border-white/55 hover:shadow-2xl hover:shadow-slate-900/12 hover:ring-indigo-400/10;
+  }
+
+  .luxury-glass-elevated {
+    @apply rounded-2xl border border-white/45 bg-white/75 shadow-2xl shadow-slate-900/[0.1] backdrop-blur-xl ring-1 ring-inset ring-white/50 transition-shadow duration-300 hover:shadow-2xl hover:shadow-indigo-900/[0.08];
+  }
+
+  /* Primary CTA — blue → indigo → purple */
+  .luxury-btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br from-blue-600 via-[#4F46E5] to-purple-600 px-5 py-3.5 text-base font-semibold text-white shadow-xl shadow-indigo-500/30 outline-none ring-1 ring-indigo-300/25 transition duration-200 hover:scale-[1.02] hover:shadow-2xl hover:shadow-indigo-500/40 focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 md:min-h-0 md:py-2.5 md:text-sm;
+  }
+
+  .luxury-btn-outline {
+    @apply inline-flex min-h-12 items-center justify-center rounded-2xl border border-white/45 bg-white/75 px-5 py-3.5 text-base font-semibold text-luxury-secondary shadow-xl shadow-slate-900/[0.08] backdrop-blur-md outline-none ring-1 ring-slate-900/[0.03] transition duration-200 hover:scale-[1.02] hover:border-luxury-primary/35 hover:bg-white/90 hover:shadow-2xl hover:shadow-slate-900/10 focus-visible:ring-2 focus-visible:ring-luxury-primary/50 focus-visible:ring-offset-2 active:scale-[0.99] md:min-h-0 md:py-2.5 md:text-sm;
+  }
+
+  .luxury-btn-soft {
+    @apply inline-flex min-h-12 items-center justify-center rounded-2xl border border-luxury-primary/20 bg-luxury-primary/[0.06] px-5 py-3.5 text-base font-semibold text-luxury-primary shadow-sm outline-none transition duration-200 hover:scale-[1.02] hover:border-luxury-primary/30 hover:bg-luxury-primary/10 hover:shadow-md focus-visible:ring-2 focus-visible:ring-luxury-primary/40 focus-visible:ring-offset-2 active:scale-[0.99] md:min-h-0 md:py-2.5 md:text-sm;
+  }
+
+  .luxury-eyebrow {
+    @apply inline-flex items-center rounded-full border border-luxury-primary/15 bg-luxury-primary/[0.07] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-luxury-primary;
+  }
+
+  .luxury-heading-1 {
+    font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+    @apply text-3xl font-bold tracking-tight text-luxury-secondary sm:text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  .luxury-heading-2 {
+    font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+    @apply text-2xl font-bold tracking-tight text-luxury-secondary sm:text-3xl md:text-4xl;
+  }
+
+  .luxury-heading-3 {
+    font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+    @apply text-2xl font-bold tracking-tight text-luxury-secondary md:text-3xl;
+  }
+
+  /* Body copy — Inter, airy line height (marketing / SaaS) */
+  .luxury-prose {
+    @apply max-w-2xl font-normal leading-[1.75] text-slate-600 md:text-lg md:leading-[1.7];
+  }
+
+  .luxury-input {
+    @apply min-h-12 w-full rounded-2xl border border-slate-200/90 bg-white px-4 py-3 text-base text-luxury-secondary outline-none transition-shadow placeholder:text-slate-400 focus-visible:border-luxury-primary/35 focus-visible:ring-2 focus-visible:ring-luxury-primary/20 focus-visible:ring-offset-2 md:h-11 md:min-h-0 md:py-0 md:text-sm;
+  }
+
+  .luxury-textarea {
+    @apply min-h-[120px] w-full resize-none rounded-2xl border border-slate-200/90 bg-white px-4 py-3 text-sm text-luxury-secondary outline-none transition-shadow placeholder:text-slate-400 focus-visible:border-luxury-primary/35 focus-visible:ring-2 focus-visible:ring-luxury-primary/20 focus-visible:ring-offset-2;
+  }
+}
+
+/* Hero — slow drifting mesh for premium feel */
+@keyframes hero-gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Skeleton — shimmer sweep */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    105deg,
+    rgb(226 232 240 / 0.55) 0%,
+    rgb(241 245 249 / 0.95) 45%,
+    rgb(226 232 240 / 0.55) 90%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+    background: rgb(226 232 240 / 0.75);
+  }
+}
+
+.hero-anim-gradient {
+  background: linear-gradient(
+    125deg,
+    rgba(79, 70, 229, 0.22),
+    rgba(139, 92, 246, 0.14),
+    rgba(34, 211, 238, 0.12),
+    rgba(99, 102, 241, 0.18),
+    rgba(167, 139, 250, 0.1),
+    rgba(79, 70, 229, 0.2)
+  );
+  background-size: 320% 320%;
+  animation: hero-gradient-flow 24s ease-in-out infinite;
 }

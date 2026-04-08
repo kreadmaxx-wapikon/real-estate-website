@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ProXpert Real Estate (Next.js + Prisma + MySQL)
 
-## Getting Started
+Single Next.js app (App Router) that includes:
 
-First, run the development server:
+- Public site: Home, Properties listing, Property details, About, Contact
+- Admin panel under `/admin` with JWT auth (HttpOnly cookie)
+- Backend via Next.js Route Handlers under `/app/api/*`
+- MySQL + Prisma ORM
+- Image upload via Cloudinary (with local `public/uploads` fallback)
+
+## 1) Prerequisites
+
+1. Node.js 18+ (tested with Node 24)
+2. A running MySQL database
+
+## 2) Environment Variables
+
+Edit `./.env` inside this folder (`E:/proXpert-realEstate/proxpert/.env`).
+
+Required:
+
+```bash
+DATABASE_URL="mysql://USER:PASSWORD@HOST:3306/DATABASE_NAME"
+ADMIN_JWT_SECRET="replace-with-a-long-random-secret"
+```
+
+Optional (admin seed):
+
+```bash
+ADMIN_USERNAME="admin"
+ADMIN_PASSWORD="admin123"
+```
+
+Optional (business settings seed):
+
+```bash
+PROXPERT_NAME="ProXpert"
+PROXPERT_PHONE="8409700152"
+PROXPERT_ADDRESS="Ahmad khani puraini bhagalpur bihar india 812005"
+PROXPERT_LOGO_URL="https://example.com/logo.png"
+```
+
+Optional (Cloudinary upload):
+
+```bash
+CLOUDINARY_CLOUD_NAME="..."
+CLOUDINARY_API_KEY="..."
+CLOUDINARY_API_SECRET="..."
+```
+
+If Cloudinary is not configured, image uploads will be saved locally to `public/uploads`.
+
+## 3) Prisma
+
+1. Generate Prisma client:
+
+```bash
+npm run prisma:generate
+```
+
+2. Apply migrations:
+
+```bash
+npm run prisma:migrate
+```
+
+Note: this environment doesn’t have valid MySQL credentials, so I included a scaffold migration SQL file under `prisma/migrations/` for reference. For a real install, run `prisma:migrate` after updating `DATABASE_URL` to working credentials.
+
+3. Seed initial data (admin user + business settings):
+
+```bash
+npm run prisma:seed
+```
+
+Default admin credentials (only if you didn’t change env vars):
+- Username: `admin`
+- Password: `admin123`
+
+## 4) Run (Dev)
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
+- Public: `http://localhost:3000/`
+- Admin login: `http://localhost:3000/admin/login`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 5) API Endpoints Implemented
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Public:
+- `GET /api/properties`
+- `GET /api/properties/[id]`
+- `POST /api/inquiries`
+- `GET /api/business`
 
-## Learn More
+Admin (JWT cookie required):
+- `POST /api/admin/login`
+- `POST /api/upload`
+- `POST /api/properties`
+- `PUT /api/properties/[id]`
+- `DELETE /api/properties/[id]`
+- `GET /api/inquiries`
+- `PUT /api/business`
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
